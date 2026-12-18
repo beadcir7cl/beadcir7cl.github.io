@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇TV蘑菇MV_蘑菇TV官网_蘑菇MV在线看</title>
+<meta name="description" content="蘑菇TV蘑菇MV，蘑菇TV官方站点，提供蘑菇MV在线看、音乐视频分类、高清播放与创作者投稿，界面清爽、移动端友好，随时打开蘑菇TV发现好音乐。">
+<meta name="keywords" content="蘑菇TV,蘑菇MV,蘑菇TV官网,蘑菇MV在线看,蘑菇TV下载,蘑菇MV合集">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="蘑菇TV蘑菇MV_蘑菇TV官网_蘑菇MV在线看">
+<meta property="og:description" content="蘑菇TV蘑菇MV，提供蘑菇MV在线看、音乐视频分类、高清播放与创作者投稿。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+:root{
+  --brand:#5b3df5;
+  --brand-2:#8f7bff;
+  --accent:#ff6b57;
+  --teal:#12b3a6;
+  --ink:#16142b;
+  --ink-2:#3b3856;
+  --muted:#6b6885;
+  --line:#e3e0f2;
+  --bg:#f6f4ff;
+  --card:#ffffff;
+  --shadow:0 18px 40px rgba(35,25,90,.12);
+  --radius:18px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink-2);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3,h4{color:var(--ink);line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.45rem,3.2vw,2.05rem)}
+h3{font-size:clamp(1.1rem,2.2vw,1.3rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(var(--max),92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,244,255,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.22rem;color:var(--ink);letter-spacing:.5px}
+.logo .dot{
+  width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff 0 8%,transparent 9%),
+             linear-gradient(140deg,var(--brand),var(--teal));
+  box-shadow:0 6px 16px rgba(91,61,245,.35);
+  flex:none;
+}
+nav.main-nav{margin-left:auto}
+nav.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);font-size:.95rem;font-weight:600;
+  transition:background .25s,color .25s;
+}
+nav.main-nav a:hover{background:#ece7ff;color:var(--brand)}
+nav.main-nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .35rem .25rem .9rem}
+.search-box input{border:0;outline:0;background:none;font-size:.9rem;width:9.5rem;color:var(--ink)}
+.search-box button{
+  border:0;cursor:pointer;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.42rem .9rem;font-size:.85rem;font-weight:700;transition:transform .2s,background .2s;
+}
+.search-box button:hover{background:var(--brand-2);transform:translateY(-1px)}
+.menu-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  width:44px;height:44px;cursor:pointer;font-size:1.2rem;color:var(--ink);
+}
+@media(max-width:900px){
+  .menu-toggle{display:block;margin-left:auto}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  nav.main-nav.open{max-height:420px}
+  nav.main-nav ul{flex-direction:column;padding:.6rem 5vw 1rem}
+  nav.main-nav a{padding:.7rem .8rem}
+  .nav-actions{order:3}
+  .search-box input{width:7rem}
+}
+@media(max-width:620px){
+  .search-box{display:none}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#20164f 0%,#4b2fb8 45%,#12b3a6 110%);
+  color:#eae6ff;
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -30% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(255,107,87,.35),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:clamp(1.85rem,4.6vw,3rem);letter-spacing:.5px}
+.hero h1 span{color:#ffd7a8}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#dcd6ff;max-width:36rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 1.8rem}
+.hero-tags span{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.32rem .8rem;border-radius:999px;font-size:.85rem;color:#fff;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(255,107,87,.35)}
+.btn-primary:hover{background:#ff8271;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;transform:translateY(-2px)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:24px;box-shadow:0 26px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25)}
+.play-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.9);
+  display:grid;place-items:center;color:var(--brand);font-size:1.6rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);animation:pulse 2.6s infinite;
+}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{order:-1}
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:2.6rem;position:relative;z-index:1;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);padding:1.2rem 1rem;
+}
+.stats div{text-align:center}
+.stats strong{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:#fff}
+.stats span{font-size:.82rem;color:#cfc8ff}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:clamp(3rem,6vw,4.5rem) 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;
+  color:var(--brand);background:#ece7ff;padding:.3rem .8rem;border-radius:999px;margin-bottom:.8rem;
+}
+.sec-head p{color:var(--muted)}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(91,61,245,.28)}
+
+/* cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 6px 18px rgba(35,25,90,.06);
+  transition:transform .28s,box-shadow .28s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ded9ff}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(22,20,43,.78);color:#fff;
+  font-size:.75rem;padding:.2rem .6rem;border-radius:8px;letter-spacing:.5px;
+}
+.card .dur{position:absolute;bottom:.7rem;right:.7rem;background:rgba(22,20,43,.8);color:#fff;font-size:.75rem;padding:.15rem .5rem;border-radius:6px}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.03rem;margin:0}
+.card-body p{font-size:.88rem;color:var(--muted);margin:0;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--muted)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.28rem .7rem;cursor:pointer;font-size:.82rem;
+  color:var(--ink-2);transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:#fff0ed;border-color:var(--accent);color:var(--accent);font-weight:700}
+.empty-tip{
+  display:none;grid-column:1/-1;text-align:center;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:2rem;
+}
+
+/* feature / info */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.info-card{
+  background:linear-gradient(180deg,#fff,#faf8ff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.5rem;transition:border-color .25s,transform .25s;
+}
+.info-card:hover{border-color:var(--brand-2);transform:translateY(-4px)}
+.info-card .ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--teal));color:#fff;font-size:1.2rem;margin-bottom:.9rem;
+}
+.info-card h3{font-size:1.08rem}
+.info-card p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split ul{padding-left:1.1rem;margin:1rem 0}
+.split li{margin-bottom:.55rem}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+
+/* article / news */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  display:flex;flex-direction:column;gap:.6rem;transition:transform .25s,box-shadow .25s;
+}
+.news-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news-item .date{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:.5px}
+.news-item h3{font-size:1.05rem;margin:0}
+.news-item p{font-size:.9rem;color:var(--muted);margin:0}
+.read-more{
+  background:none;border:0;color:var(--brand);font-weight:700;font-size:.88rem;cursor:pointer;
+  padding:0;text-align:left;display:inline-flex;align-items:center;gap:.3rem;
+}
+.read-more:hover{color:var(--accent)}
+.news-item .more{display:none;font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.2rem}
+.news-item.open .more{display:block}
+
+/* FAQ */
+.faq-list{max-width:52rem;margin:0 auto;display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:var(--brand-2)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  cursor:pointer;text-align:left;font-family:inherit;
+}
+.faq-q .sign{flex:none;width:26px;height:26px;border-radius:50%;background:#ece7ff;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;transition:transform .25s,background .25s}
+.faq-item.open .faq-q .sign{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;font-size:.93rem;color:var(--muted)}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0}
+
+/* comments */
+.comments{display:grid;grid-template-columns:1.4fr .6fr;gap:2rem}
+@media(max-width:820px){.comments{grid-template-columns:1fr}}
+.comment-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.comment-item strong{color:var(--ink)}
+.comment-item .ctime{font-size:.78rem;color:var(--muted);margin-left:.5rem}
+.comment-item p{margin:.4rem 0 0;font-size:.92rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:0 6px 18px rgba(35,25,90,.06)}
+.panel h3{font-size:1.05rem}
+.panel input,.panel textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-family:inherit;font-size:.92rem;margin-bottom:.6rem;background:#fbfaff;color:var(--ink);
+}
+.panel textarea{min-height:88px;resize:vertical}
+.panel .btn{width:100%;justify-content:center;padding:.7rem}
+
+/* footer */
+footer.site{
+  background:linear-gradient(160deg,#20164f,#3b2a8f);color:#c9c2fb;
+  padding:3rem 0 1.6rem;margin-top:2rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem;margin-bottom:2rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer.site h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site a{color:#c9c2fb;font-size:.9rem}
+footer.site a:hover{color:#ffd7a8}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);padding-top:1.2rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#a79fe0}
+
+/* to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(91,61,245,.4);
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:all .3s;
+}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:var(--accent)}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="蘑菇TV蘑菇MV 首页">
+      <span class="dot" aria-hidden="true"></span>蘑菇TV蘑菇MV
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#charts" aria-current="true">蘑菇MV精选</a></li>
+        <li><a href="#features">平台亮点</a></li>
+        <li><a href="#creator">创作者计划</a></li>
+        <li><a href="#news">蘑菇圈资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+        <input type="search" id="searchInput" placeholder="搜索蘑菇MV…" aria-label="搜索蘑菇MV">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>蘑菇TV<span>蘑菇MV</span>，把好音乐放进每一块屏幕</h1>
+        <p class="lead">蘑菇TV蘑菇MV 是面向华语音乐爱好者的视频平台。我们围绕蘑菇MV 在线看、蘑菇MV 合集、现场演出、幕后花絮与翻唱改编，构建清爽流畅的观看体验，让每一次点开都像打开一枚新鲜蘑菇：轻盈、鲜活、值得回味。</p>
+        <div class="hero-tags">
+          <span>蘑菇MV 在线看</span>
+          <span>高清无卡顿</span>
+          <span>每日上新</span>
+          <span>歌手档案</span>
+          <span>创作者投稿</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#charts">浏览蘑菇MV 精选</a>
+          <a class="btn btn-ghost" href="#creator">投稿你的作品</a>
+        </div>
+        <div class="stats">
+          <div><strong>12,800+</strong><span>蘑菇MV 收录</span></div>
+          <div><strong>3,400+</strong><span>活跃创作者</span></div>
+          <div><strong>98.6%</strong><span>流畅播放率</span></div>
+          <div><strong>每日 20:00</strong><span>蘑菇MV 上新</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=70" alt="蘑菇TV蘑菇MV 音乐视频播放界面的现场演唱画面" loading="eager" width="900" height="600">
+        <span class="play-badge" aria-hidden="true">▶</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="charts">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">MUSHROOM MV PICKS</span>
+        <h2>蘑菇MV 精选榜：本周值得循环播放的音乐视频</h2>
+        <p>榜单由编辑推荐与真实播放、收藏、点赞数据共同决定。你可以用标签筛选感兴趣的风格，也可以直接搜索歌名或歌手名，页面会即时过滤结果。</p>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="蘑菇MV 分类筛选">
+        <button class="chip active" data-filter="all">全部蘑菇MV</button>
+        <button class="chip" data-filter="pop">流行</button>
+        <button class="chip" data-filter="ballad">抒情</button>
+        <button class="chip" data-filter="rock">摇滚</button>
+        <button class="chip" data-filter="live">现场</button>
+        <button class="chip" data-filter="cover">翻唱</button>
+      </div>
+
+      <div class="grid-cards" id="mvGrid">
+        <article class="card" data-cat="pop" data-title="潮汐来信 林昼 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=70" alt="蘑菇TV蘑菇MV《潮汐来信》海边演唱镜头" loading="lazy" width="700" height="394">
+            <span class="badge">流行</span><span class="dur">03:52</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮汐来信》— 林昼</h3>
+            <p>以海风为底色的城市流行作品，泳池、天台与地铁三组场景交错，副歌部分一镜到底。</p>
+            <div class="card-meta">
+              <span>蘑菇TV 官方首播</span>
+              <button class="like-btn" data-likes="2164" aria-pressed="false">♡ <span>2164</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ballad" data-title="一盏灯的重量 苏晚 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=700&q=70" alt="蘑菇MV 抒情歌曲《一盏灯的重量》钢琴演奏画面" loading="lazy" width="700" height="394">
+            <span class="badge">抒情</span><span class="dur">04:26</span>
+          </div>
+          <div class="card-body">
+            <h3>《一盏灯的重量》— 苏晚</h3>
+            <p>钢琴与弦乐铺陈的深夜叙事，蘑菇MV 采用暖色调光线，人物特写占据了大部分篇幅。</p>
+            <div class="card-meta">
+              <span>收藏 8.7k</span>
+              <button class="like-btn" data-likes="1793" aria-pressed="false">♡ <span>1793</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="rock" data-title="七号仓库 铁皮乐队 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=70" alt="蘑菇TV蘑菇MV 摇滚现场《七号仓库》鼓手与吉他手" loading="lazy" width="700" height="394">
+            <span class="badge">摇滚</span><span class="dur">05:08</span>
+          </div>
+          <div class="card-body">
+            <h3>《七号仓库》— 铁皮乐队</h3>
+            <p>工业风仓库实景拍摄，双机位记录鼓点与吉他对话，蘑菇MV 现场版一次录音完成。</p>
+            <div class="card-meta">
+              <span>热搜第 3</span>
+              <button class="like-btn" data-likes="1420" aria-pressed="false">♡ <span>1420</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="live" data-title="山谷回声 巡演现场 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=70" alt="蘑菇MV 巡演现场《山谷回声》观众举手合唱" loading="lazy" width="700" height="394">
+            <span class="badge">现场</span><span class="dur">06:14</span>
+          </div>
+          <div class="card-body">
+            <h3>《山谷回声》— 巡演现场</h3>
+            <p>收录于蘑菇TV 巡演直录系列，多轨收音保留观众合唱层次，适合大屏与耳机收听。</p>
+            <div class="card-meta">
+              <span>蘑菇MV 直录</span>
+              <button class="like-btn" data-likes="988" aria-pressed="false">♡ <span>988</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="cover" data-title="晴日翻唱 夏屿 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=70" alt="蘑菇TV 蘑菇MV 翻唱作品《晴日》录音棚画面" loading="lazy" width="700" height="394">
+            <span class="badge">翻唱</span><span class="dur">03:11</span>
+          </div>
+          <div class="card-body">
+            <h3>《晴日》翻唱 — 夏屿</h3>
+            <p>创作者投稿作品，在原曲基础上加入清音吉他改编，蘑菇MV 评论区讨论热度持续上升。</p>
+            <div class="card-meta">
+              <span>创作者投稿</span>
+              <button class="like-btn" data-likes="765" aria-pressed="false">♡ <span>765</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="pop" data-title="霓虹来客 江栖 蘑菇MV">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=70" alt="蘑菇MV《霓虹来客》城市夜景舞蹈场景" loading="lazy" width="700" height="394">
+            <span class="badge">流行</span><span class="dur">03:38</span>
+          </div>
+          <div class="card-body">
+            <h3>《霓虹来客》— 江栖</h3>
+            <p>赛博霓虹配色加街舞编排，蘑菇TV 提供 4K 版本与竖屏适配版双轨播放。</p>
+            <div class="card-meta">
+              <span>4K 版本上线</span>
+              <button class="like-btn" data-likes="1932" aria-pressed="false">♡ <span>1932</span></button>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty-tip" id="emptyTip">没有找到匹配的蘑菇MV，试试其他关键词或切换分类标签。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PLATFORM</span>
+        <h2>蘑菇TV蘑菇MV 的四个基础体验</h2>
+        <p>我们希望蘑菇MV 在线看这件事足够顺滑：点开就播、画质自适应、信息层级清楚、移动端单手可操作。下面这些能力，构成了蘑菇TV 的日常。</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>秒开与稳定码率</h3>
+          <p>蘑菇TV 采用分片预加载与自适应码率，网络波动时自动切换清晰度，减少蘑菇MV 播放中的等待与卡顿。</p>
+        </div>
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">🎧</div>
+          <h3>多轨音质选择</h3>
+          <p>提供标准、高码率与无损音轨三档，蘑菇MV 的器乐细节与和声层次可以被更完整地听见。</p>
+        </div>
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>竖屏与横屏双形态</h3>
+          <p>蘑菇TV 为移动端单独排版歌单与简介，横屏时自动铺满画面，竖屏时把点赞、收藏与歌词汇聚在拇指区域。</p>
+        </div>
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">🔍</div>
+          <h3>可检索的音乐档案</h3>
+          <p>按歌手、年代、语言、风格与情绪标签检索蘑菇MV，让一次偶然的点开变成长期的听歌路径。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" style="display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--brand);background:#ece7ff;padding:.3rem .8rem;border-radius:999px;margin-bottom:.8rem">ABOUT MUSHROOM TV</span>
+        <h2>为什么创作者愿意把蘑菇MV 放在蘑菇TV</h2>
+        <p>蘑菇TV蘑菇MV 从一开始就贴着音乐人工作流程做设计。我们知道一支蘑菇MV 的完成往往跨越作词、编曲、拍摄、调色与后期五个环节，因此平台在清晰度、封面比例、字幕轨与版权标注上留出了足够位置。</p>
+        <ul>
+          <li><strong>清晰的授权说明：</strong>每支蘑菇MV 都标注词曲作者、录制机构与发行时间。</li>
+          <li><strong>弹性的发布节奏：</strong>支持定时发布与分批次公开，巡演主题曲可以按场次逐步放出。</li>
+          <li><strong>可读的反馈数据：</strong>创作者后台提供完播率、复看次数与收藏转化等指标。</li>
+          <li><strong>温和的社区氛围：</strong>评论区支持按时间与热度排序，鼓励对人声、编曲与画面的具体讨论。</li>
+        </ul>
+        <p>从独立卧室制作到大棚团队拍摄，蘑菇TV 都提供同一套发布入口。蘑菇MV 不只是一段影像，它同时是作品说明书、巡演预告片，也是对听众发出的第一句邀请。</p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=70" alt="蘑菇TV 蘑菇MV 创作者在录音棚调试设备的场景" loading="lazy" width="800" height="600">
+      </div>
+    </div>
+  </section>
+
+  <section id="creator" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">CREATOR PROGRAM</span>
+        <h2>蘑菇TV 创作者计划：三步发布你的蘑菇MV</h2>
+        <p>无论你是乐队、独立歌手、舞团队长还是视觉导演，只要手里有一支完整的蘑菇MV，都可以在蘑菇TV 完成发布。流程被压缩到三步，审核周期通常在一个工作日内。</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">1</div>
+          <h3>建立作品档案</h3>
+          <p>填写歌名、词曲作者、出品方与拍摄年份，选择风格标签与情绪标记，为蘑菇MV 建立基础信息。</p>
+        </div>
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">2</div>
+          <h3>上传与封面设计</h3>
+          <p>支持 1080P 与 4K 源文件，系统会自动生成横版与竖版封面裁切建议，减少重复劳动。</p>
+        </div>
+        <div class="info-card">
+          <div class="ico" aria-hidden="true">3</div>
+          <h3>排期与首发</h3>
+          <p>设定首发时间并选择是否进入蘑菇MV 精选池，首发后可在后台查看实时播放与互动数据。</p>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:2rem">
+        <button class="btn btn-primary" id="shareBtn">分享蘑菇TV 给朋友</button>
+        <button class="btn btn-ghost" id="copyBtn" style="background:#ece7ff;color:var(--brand);border-color:var(--line)">复制当前链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">MUSHROOM NEWS</span>
+        <h2>蘑菇圈资讯：近期蘑菇MV 发行与活动动态</h2>
+        <p>以下是蘑菇TV 编辑部整理的近期动态，点击「展开阅读」可查看每条资讯的完整说明。</p>
+      </div>
+      <div class="news">
+        <article class="news-item">
+          <span class="date">2026-11-28</span>
+          <h3>冬季蘑菇MV 专题上线</h3>
+          <p>围绕「冬夜与归途」主题，蘑菇TV 精选了 46 部作品组成专题歌单。</p>
+          <button class="read-more" type="button">展开阅读 ▾</button>
+          <div class="more"><p>专题收录了抒情、城市流行与民谣三个方向的蘑菇MV，播放页新增了连续播放与歌单进度记忆，适合夜晚长时间收听。</p></div>
+        </article>
+        <article class="news-item">
+          <span class="date">2026-11-19</span>
+          <h3>蘑菇MV 现场直录系列开启</h3>
+          <p>蘑菇TV 与多地小型演出场地合作，推出巡演现场直录系列。</p>
+          <button class="read-more" type="button">展开阅读 ▾</button>
+          <div class="more"><p>直录系列强调不加修饰的多轨收音，每支蘑菇MV 页面会标注场地、场次与设备的简单信息，帮助听众感受现场的空间感。</p></div>
+        </article>
+        <article class="news-item">
+          <span class="date">2026-11-06</span>
+          <h3>竖屏蘑菇MV 适配升级</h3>
+          <p>移动端竖屏模式重构了信息布局，点赞与收藏集中在拇指可及区域。</p>
+          <button class="read-more" type="button">展开阅读 ▾</button>
+          <div class="more"><p>升级后，竖屏观看时的画面裁切由算法建议与创作者人工确认共同完成，尽可能保留人物主体与歌词字幕的完整显示。</p></div>
+        </article>
+        <article class="news-item">
+          <span class="date">2026-10-22</span>
+          <h3>创作者投稿通道扩容</h3>
+          <p>蘑菇TV 提高了单次上传的文件体积上限，长时蘑菇MV 上传更从容。</p>
+          <button class="read-more" type="button">展开阅读 ▾</button>
+          <div class="more"><p>同时新增原始文件备份选项，创作者可在后台保留母版，需要重新调色或替换字幕时无需再次向平台申请。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于蘑菇TV蘑菇MV 的常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">蘑菇TV 上的蘑菇MV 需要登录才能观看吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>浏览与播放蘑菇MV 无需登录。登录后可以使用收藏夹、播放历史与创作者投稿入口，并在多设备之间同步观看进度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么有些蘑菇MV 的清晰度选项不一样？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>清晰度选项取决于创作者上传的源文件分辨率与片源码率。标有 4K 的蘑菇MV 表示平台收到的是更高规格素材，并保留了完整的码率档位。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何把我的蘑菇MV 投稿到蘑菇TV？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在「创作者计划」中找到投稿入口，填写作品基础信息并上传源文件即可。审核通常在二十四小时内完成，期间可以在后台查看进度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">蘑菇MV 的点赞与收藏数据会实时更新吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面上的点赞数字会随你的操作即时变化，收藏状态会保存在本地并在下次打开时恢复，方便个人浏览时快速定位喜欢的作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">蘑菇TV 是否支持按风格查找蘑菇MV？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。你可以在精选榜区域使用流行、抒情、摇滚、现场与翻唱等标签进行筛选，也可以直接用搜索框检索歌名或歌手名。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">COMMUNITY</span>
+        <h2>听众的声音：蘑菇MV 评论区精选</h2>
+        <p>评论区是蘑菇TV 很重要的一部分。我们希望这里出现的是关于编曲、人声处理、镜头语言与情绪的具体讨论，而不是空泛的短句。</p>
+      </div>
+      <div class="comments">
+        <div>
+          <div class="comment-item">
+            <strong>岸边听风</strong><span class="ctime">2026-11-30</span>
+            <p>《潮汐来信》的蘑菇MV 在副歌那一段把镜头交给海面十分钟的静止画面，反而让人更专心听和声铺陈，这个处理很克制。</p>
+          </div>
+          <div class="comment-item">
+            <strong>半糖不加冰</strong><span class="ctime">2026-11-27</span>
+            <p>蘑菇TV 的现场直录系列是我最近最常打开的栏目。《山谷回声》里的观众合唱层次保留得很好，戴耳机听能分辨出前后排的差别。</p>
+          </div>
+          <div class="comment-item">
+            <strong>铁皮厂工人</strong><span class="ctime">2026-11-21</span>
+            <p>《七号仓库》蘑菇MV 一次录音完成这件事很打动人，鼓点没有做任何修补，粗糙感反而成了作品的一部分。</p>
+          </div>
+          <div class="comment-item">
+            <strong>小满</strong><span class="ctime">2026-11-15</span>
+            <p>希望蘑菇MV 的竖屏版本能再多一些歌词字幕的显示时长，通勤路上单手看的时候不太好暂停。</p>
+          </div>
+        </div>
+        <aside class="panel" aria-label="成为蘑菇TV 听众">
+          <h3>留下你的蘑菇MV 推荐</h3>
+          <p style="font-size:.9rem;color:var(--muted)">写下你最近循环的一支蘑菇MV，我们会定期整理进蘑菇TV 的听众推荐歌单。</p>
+          <label for="cName" style="font-size:.85rem;font-weight:700;color:var(--ink)">昵称</label>
+          <input id="cName" type="text" placeholder="例如：夜航船长" maxlength="20">
+          <label for="cText" style="font-size:.85rem;font-weight:700;color:var(--ink)">推荐内容</label>
+          <textarea id="cText" placeholder="歌名 + 一句你的理由…" maxlength="200"></textarea>
+          <button class="btn btn-primary" id="submitComment" type="button">提交推荐</button>
+          <p id="commentTip" style="font-size:.85rem;color:var(--teal);margin:.7rem 0 0;display:none">已收到，感谢你的推荐。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>蘑菇TV蘑菇MV</h4>
+        <p style="font-size:.9rem;color:#b8b0ee">蘑菇TV蘑菇MV 是一个以音乐视频为核心的内容平台，专注蘑菇MV 在线看、风格分类与创作者服务，让每支作品都能被认真听见。</p>
+      </div>
+      <div>
+        <h4>热门栏目</h4>
+        <ul>
+          <li><a href="#charts">蘑菇MV 精选榜</a></li>
+          <li><a href="#features">平台亮点</a></li>
+          <li><a href="#creator">创作者计划</a></li>
+          <li><a href="#news">蘑菇圈资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">听众推荐</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>投稿邮箱：hello@mushroomtv.example</li>
+          <li>合作咨询：partner@mushroomtv.example</li>
+          <li>内容更新：每日 20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 蘑菇TV蘑菇MV 保留所有权利</span>
+      <span>蘑菇MV 在线看 · 高清播放 · 创作者友好</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"蘑菇TV蘑菇MV",
+      "alternateName":"蘑菇TV",
+      "url":"https://mushroomtv.example/",
+      "description":"蘑菇TV蘑菇MV 提供蘑菇MV 在线看、音乐视频分类、高清播放与创作者投稿服务。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://mushroomtv.example/search?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"蘑菇TV",
+      "url":"https://mushroomtv.example/",
+      "description":"以蘑菇MV 为核心的音乐视频平台，服务听众与音乐创作者。",
+      "foundingDate":"2019-04-18",
+      "sameAs":["https://mushroomtv.example/about"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"蘑菇TV 上的蘑菇MV 需要登录才能观看吗？","acceptedAnswer":{"@type":"Answer","text":"浏览与播放蘑菇MV 无需登录，登录后可同步收藏与播放历史。"}},
+        {"@type":"Question","name":"如何把我的蘑菇MV 投稿到蘑菇TV？","acceptedAnswer":{"@type":"Answer","text":"在创作者计划中找到投稿入口，填写基础信息并上传源文件，审核通常二十四小时内完成。"}},
+        {"@type":"Question","name":"蘑菇TV 是否支持按风格查找蘑菇MV？","acceptedAnswer":{"@type":"Answer","text":"支持按流行、抒情、摇滚、现场与翻唱等标签筛选，也可直接搜索歌名或歌手名。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=900){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent='☰';
+      }
+      nav.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* 标签筛选 + 搜索过滤 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#mvGrid .card'));
+  var emptyTip=document.getElementById('emptyTip');
+  var searchInput=document.getElementById('searchInput');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput&&searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var title=(card.getAttribute('data-title')||'').toLowerCase();
+      var text=(card.textContent||'').toLowerCase();
+      var okCat=(currentFilter==='all')||(cat===currentFilter);
+      var okKw=(!kw)||title.indexOf(kw)>-1||text.indexOf(kw)>-1;
+      var show=okCat&&okKw;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchForm=document.getElementById('searchForm');
+  if(searchForm){
+    searchForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      applyFilter();
+      showToast(searchInput.value.trim()?'正在筛选「'+searchInput.value.trim()+'」的蘑菇MV':'已显示全部蘑菇MV');
+      document.getElementById('charts').scrollIntoView({behavior:'smooth'});
+    });
+  }
+  if(searchInput){
+    searchInput.addEventListener('input',function(){
+      applyFilter();
+      if(!searchInput.value.trim()){showToast('已显示全部蘑菇MV');}
+    });
+  }
+
+  /* 点赞状态切换 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-likes'),10)||0;
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      btn.firstChild.nodeValue=liked?'♥ ':'♡ ';
+      btn.querySelector('span').textContent=liked?base+1:base;
+      showToast(liked?'已点赞这支蘑菇MV':'已取消点赞');
+    });
+  });
+
+  /* 资讯展开 */
+  document.querySelectorAll('.read-more').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.news-item');
+      var open=item.classList.toggle('open');
+      btn.textContent=open?'收起 ▴':'展开阅读 ▾';
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item');
+      var a=item.querySelector('.faq-a');
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?(a.scrollHeight+30)+'px':'0px';
+    });
+  });
+
+  /* 分享 / 复制 */
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click',function(){
+      var url=location.href;
+      if(navigator.share){
+        navigator.share({title:'蘑菇TV蘑菇MV',text:'蘑菇TV蘑菇MV 在线看',url:url}).catch(function(){showToast('分享已取消');});
+      }else{
+        copyText(url,'分享链接已复制，去分享蘑菇TV 吧');
+      }
+    });
+  }
+  var copyBtn=document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){copyText(location.href,'当前链接已复制到剪贴板');});
+  }
+  function copyText(text,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showToast(msg);}).catch(function(){showToast(text);});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast(msg);}catch(e){showToast(text);}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* 评论提交 */
+  var submitComment=document.getElementById('submitComment');
+  if(submitComment){
+    submitComment.addEventListener('click',function(){
+      var name=document.getElementById('cName').value.trim();
+      var text=document.getElementById('cText').value.trim();
+      var tip=document.getElementById('commentTip');
+      if(!text){showToast('请先写下你的蘑菇MV 推荐内容');return;}
+      var list=document.querySelector('.comments > div');
+      var item=document.createElement('div');
+      item.className='comment-item';
+      var strong=document.createElement('strong');
+      strong.textContent=name||'匿名听众';
+      var time=document.createElement('span');
+      time.className='ctime';time.textContent='刚刚';
+      var p=document.createElement('p');p.textContent=text;
+      item.appendChild(strong);item.appendChild(time);item.appendChild(p);
+      list.insertBefore(item,list.firstChild);
+      document.getElementById('cName').value='';
+      document.getElementById('cText').value='';
+      tip.style.display='block';
+      showToast('推荐已提交到蘑菇MV 评论区');
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* 初始渲染 */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
